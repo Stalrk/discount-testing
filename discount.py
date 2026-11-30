@@ -19,18 +19,27 @@ def get_positive_float(prompt):
         except ValueError:
             print("Ошибка: введите число.")
 
-price = get_positive_float("Введите цену: ")
-count = get_positive_float("Введите количество: ")
+def calculate_discount(order_sum):
+    """Возвращает процент скидки в зависимости от суммы заказа."""
+    if order_sum < THRESHOLD_1:
+        return DISCOUNT_0
+    elif order_sum < THRESHOLD_2:
+        return DISCOUNT_1
+    elif order_sum < THRESHOLD_3:
+        return DISCOUNT_2
+    else:
+        return DISCOUNT_3
 
-if price >= THRESHOLD_3:
-    disc = DISCOUNT_3
-elif price >= THRESHOLD_2:
-    disc = DISCOUNT_2
-elif price >= THRESHOLD_1:
-    disc = DISCOUNT_1
-else:
-    disc = DISCOUNT_0
+def main():
+    """Основная логика программы «Калькулятор скидок»."""
+    price = get_positive_float("Введите цену: ")
+    count = get_positive_float("Введите количество: ")
+    
+    order_sum = price * count
+    discount_percent = calculate_discount(order_sum)
+    final_sum = order_sum * (1 - discount_percent / 100)
+    
+    print(f"Сумма со скидкой: {final_sum:.2f}")
 
-order_sum = price * count
-final_sum = order_sum * (1 - disc / 100)
-print(f"Сумма со скидкой: {final_sum:.2f}")
+if __name__ == "__main__":
+    main()
