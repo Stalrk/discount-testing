@@ -30,7 +30,7 @@ elif price >= THRESHOLD_1:
     disc = DISCOUNT_1
 else:
     disc = DISCOUNT_0
-    
-total = int(price) * int(count)
-total2 = total - total * disc / 100
-print("Сумма со скидкой:", total2)
+
+order_sum = price * count
+final_sum = order_sum * (1 - disc / 100)
+print(f"Сумма со скидкой: {final_sum:.2f}")
